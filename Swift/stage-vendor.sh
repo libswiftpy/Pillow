@@ -16,7 +16,7 @@ fetch() {  # repository, tag, directory
     [ -d "$SRC/$3" ] || git clone -q --depth 1 --branch "$2" "https://github.com/$1.git" "$SRC/$3"
 }
 mkdir -p "$SRC"
-fetch libjpeg-turbo/libjpeg-turbo 3.1.4.1 libjpeg-turbo
+fetch libjpeg-turbo/libjpeg-turbo 3.2.2 libjpeg-turbo
 fetch freetype/freetype VER-2-15-0 freetype
 fetch webmproject/libwebp v1.6.0 libwebp
 
@@ -27,16 +27,19 @@ mkdir -p "$OUT"
 JPEG="$OUT/jpeg"
 mkdir -p "$JPEG/include"
 cp -R "$SRC/libjpeg-turbo/src" "$JPEG/src"
+# PNG support for its tools, with spng and a zlib of its own: Pillow has its own.
+rm -rf "${JPEG:?}/src/spng" "$JPEG"/src/{,wrapper/}{rd,wr}png*.c
 cp "$SRC/libjpeg-turbo/LICENSE.md" "$SRC/libjpeg-turbo/README.ijg" "$JPEG/"
-sed -e 's/@JPEG_LIB_VERSION@/62/' -e 's/@VERSION@/3.1.4.1/' \
-    -e 's/@LIBJPEG_TURBO_VERSION_NUMBER@/3001004/' \
+sed -e 's/@JPEG_LIB_VERSION@/62/' -e 's/@VERSION@/3.2.2/' \
+    -e 's/@LIBJPEG_TURBO_VERSION_NUMBER@/3002002/' \
     -e 's/#cmakedefine C_ARITH_CODING_SUPPORTED 1/#define C_ARITH_CODING_SUPPORTED 1/' \
     -e 's/#cmakedefine D_ARITH_CODING_SUPPORTED 1/#define D_ARITH_CODING_SUPPORTED 1/' \
     -e 's|#cmakedefine \(.*\)|/* #undef \1 */|' \
     "$JPEG/src/jconfig.h.in" > "$JPEG/src/jconfig.h"
 sed -e 's/@BUILD@/swiftpy/' -e 's/@HIDDEN@/__attribute__((visibility("hidden")))/' \
     -e 's/@INLINE@/__inline__ __attribute__((always_inline))/' -e 's/@THREAD_LOCAL@/__thread/' \
-    -e 's/@CMAKE_PROJECT_NAME@/libjpeg-turbo/' -e 's/@VERSION@/3.1.4.1/' -e 's/@SIZE_T@/8/' \
+    -e 's/@CMAKE_PROJECT_NAME@/libjpeg-turbo/' -e 's/@VERSION@/3.2.2/' -e 's/@SIZE_T@/8/' \
+    -e 's/@SIMD_ARCHITECTURE@/NONE/' \
     -e 's/#cmakedefine HAVE_BUILTIN_CTZL/#define HAVE_BUILTIN_CTZL/' \
     -e 's/#cmakedefine C_ARITH_CODING_SUPPORTED 1/#define C_ARITH_CODING_SUPPORTED 1/' \
     -e 's/#cmakedefine D_ARITH_CODING_SUPPORTED 1/#define D_ARITH_CODING_SUPPORTED 1/' \

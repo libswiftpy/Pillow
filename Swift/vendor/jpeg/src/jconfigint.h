@@ -17,7 +17,7 @@
 #define PACKAGE_NAME  "libjpeg-turbo"
 
 /* Version number of package */
-#define VERSION  "3.1.4.1"
+#define VERSION  "3.2.2"
 
 /* The size of `size_t', as computed by sizeof. */
 #define SIZEOF_SIZE_T  8
@@ -73,4 +73,10 @@
 /* Use accelerated SIMD routines. */
 /* #undef WITH_SIMD 1 */
 
+#define SIMD_ARCHITECTURE  NONE
+
+/* #undef WITH_SIMDE 0 */
+
 #endif
+
+/* #undef WITH_PROFILE */
