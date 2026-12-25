@@ -18,7 +18,7 @@ let pythonHeaders: [CSetting] = [
 
 let package = Package(
     name: "Pillow",
-    platforms: [.macOS("15.4"), .iOS("18.4"), .visionOS("2.4")],
+    platforms: [.macOS("15.4"), .iOS("18.4"), .visionOS("2.4"), .watchOS("27.0")],
     products: [
         .library(name: "PIL", targets: ["PIL"]),
     ],
